@@ -8,10 +8,12 @@ import lombok.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "courts", indexes = {
-        @Index(name = "idx_courts_status", columnList = "status"),
-        @Index(name = "idx_courts_type_status", columnList = "court_type, status")
-})
+@Table(name = "courts",
+        uniqueConstraints = @UniqueConstraint(name = "uk_courts_venue_name", columnNames = {"venue_id", "name"}),
+        indexes = {
+                @Index(name = "idx_courts_venue_status", columnList = "venue_id, status"),
+                @Index(name = "idx_courts_type_status", columnList = "court_type, status")
+        })
 @Getter
 @Setter
 @NoArgsConstructor
@@ -23,7 +25,11 @@ public class Court extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "venue_id", nullable = false)
+    private Venue venue;
+
+    @Column(nullable = false, length = 100)
     private String name;
 
     @Enumerated(EnumType.STRING)

@@ -12,4 +12,8 @@ public interface CourtRepository extends JpaRepository<Court, Long> {
     List<Court> findByStatus(CourtStatus status);
 
     List<Court> findByCourtTypeAndStatus(CourtType courtType, CourtStatus status);
+
+    List<Court> findByVenueIdAndStatus(Long venueId, CourtStatus status);
+
+    List<Court> findByVenueIdAndCourtTypeAndStatus(Long venueId, CourtType courtType, CourtStatus status);
 }
