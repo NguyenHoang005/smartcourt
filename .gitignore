@@ -37,5 +37,7 @@ build/
 .env.*
 !.env.example
 
+postman/
+
 ### Local AI Guidelines ###
 src/skill.md

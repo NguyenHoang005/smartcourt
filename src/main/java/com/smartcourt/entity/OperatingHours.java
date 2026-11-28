@@ -7,16 +7,17 @@ import java.time.DayOfWeek;
 import java.time.LocalTime;
 
 /**
- * Giờ hoạt động chung cho toàn bộ cụm sân.
- * Luôn có đúng 7 bản ghi (MONDAY → SUNDAY).
+ * Giờ hoạt động của từng cơ sở (Venue).
+ * Mỗi Venue có đúng 7 bản ghi (MONDAY → SUNDAY).
  *
  * Ví dụ:
- *   MONDAY    | 05:00 | 23:00 | false  → Thứ 2 mở cửa 05:00 - 23:00
- *   SUNDAY    | 06:00 | 22:00 | false  → Chủ nhật mở 06:00 - 22:00
- *   WEDNESDAY | null  | null  | true   → Thứ 4 đóng cửa
+ *   venue_id=1 | MONDAY    | 05:00 | 23:00 | false  → Thứ 2 mở cửa 05:00 - 23:00
+ *   venue_id=1 | SUNDAY    | 06:00 | 22:00 | false  → Chủ nhật mở 06:00 - 22:00
+ *   venue_id=1 | WEDNESDAY | null  | null  | true   → Thứ 4 đóng cửa
  */
 @Entity
-@Table(name = "operating_hours")
+@Table(name = "operating_hours",
+        uniqueConstraints = @UniqueConstraint(name = "uk_oh_venue_day", columnNames = {"venue_id", "day_of_week"}))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -28,8 +29,12 @@ public class OperatingHours {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "venue_id", nullable = false)
+    private Venue venue;
+
     @Enumerated(EnumType.STRING)
-    @Column(name = "day_of_week", nullable = false, unique = true, length = 15)
+    @Column(name = "day_of_week", nullable = false, length = 15)
     private DayOfWeek dayOfWeek;
 
     @Column(name = "open_time", nullable = false)
