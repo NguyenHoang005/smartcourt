@@ -49,4 +49,22 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
               AND b.expiredAt <= :now
             """)
     int expirePendingBookings(@Param("now") LocalDateTime now);
+
+    /**
+     * Lấy danh sách booking CONFIRMED sắp bắt đầu trong khoảng (now, reminderCutoff]
+     * và chưa gửi nhắc lịch (reminderSent = false). Dùng JOIN FETCH để tránh N+1 query.
+     */
+    @Query("""
+            SELECT b FROM Booking b
+            JOIN FETCH b.user
+            JOIN FETCH b.court c
+            JOIN FETCH c.venue
+            WHERE b.status = com.smartcourt.enums.BookingStatus.CONFIRMED
+              AND b.reminderSent = false
+              AND b.startTime > :now
+              AND b.startTime <= :reminderCutoff
+            """)
+    List<Booking> findBookingsNeedingReminder(
+            @Param("now") LocalDateTime now,
+            @Param("reminderCutoff") LocalDateTime reminderCutoff);
 }
