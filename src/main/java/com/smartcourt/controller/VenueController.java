@@ -33,6 +33,12 @@ public class VenueController {
         return ResponseEntity.ok(ApiResponse.success(venueService.getVenueById(id)));
     }
 
+    /** ADMIN — Lấy toàn bộ cơ sở (bao gồm ACTIVE và INACTIVE). */
+    @GetMapping("/api/admin/venues")
+    public ResponseEntity<ApiResponse<List<VenueResponse>>> getAllVenuesForAdmin() {
+        return ResponseEntity.ok(ApiResponse.success(venueService.getAllVenuesForAdmin()));
+    }
+
     /** ADMIN — Tạo cơ sở mới (tự động tạo 7 dòng giờ mở cửa mặc định). */
     @PostMapping("/api/admin/venues")
     public ResponseEntity<ApiResponse<VenueResponse>> createVenue(
