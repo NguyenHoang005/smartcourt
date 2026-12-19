@@ -77,6 +77,12 @@ public class VenueService {
         return VenueResponse.from(venue);
     }
 
+    public List<VenueResponse> getAllVenuesForAdmin() {
+        return venueRepository.findAll().stream()
+                .map(VenueResponse::from)
+                .toList();
+    }
+
     /**
      * Tìm cơ sở đang hoạt động (ACTIVE).
      * Có thể lọc theo thành phố và quận/huyện.
