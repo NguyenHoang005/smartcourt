@@ -41,3 +41,8 @@ postman/
 
 ### Local AI Guidelines ###
 src/skill.md
+
+### Frontend ###
+node_modules/
+dist/
+frontend/.env
